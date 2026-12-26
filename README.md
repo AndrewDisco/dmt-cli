@@ -87,6 +87,18 @@ a structural score of 89. The draft should match the sample offer as JSON. To tr
 it in the desktop app, save the draft output as UTF-8 JSON, open **Verify delivery**,
 load the JSON and select the original CSV. Preserve exact bytes including line endings.
 
+### Test a standalone mobile delivery
+
+Open [DMT Mobile](https://ipto-ai.github.io/dmt-mobile/) and select **Try a sample CSV**.
+Save a copy, then use **Draft an offer** with synthetic terms and contact details.
+Move both downloads to your machine unchanged and run `dmt-cli verify offer.json observations.csv`.
+You can also load a CLI draft on the phone under **Verify delivery**. No active
+desktop session is needed. Verify the JSON and original file only with authorized tools.
+
+The [integration suite](https://github.com/ipto-ai/dmt-mobile/blob/main/tests/integration.mjs)
+checks all three applications. Each repository tests its current change against
+pinned revisions of the other two, including offline use and changed-file failures.
+
 Commands write one JSON object to stdout. Verification returns `matches` and `reason`
 (`match`, `fingerprint` or `statistics`). Exit 0 means success, 1 means a mismatch,
 and 2 means a command or input error. Runtime errors are JSON on stderr. Argument
