@@ -33,7 +33,13 @@ With Node.js, install the matching `.tgz` from the release. For example, on Linu
 npm install -g https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.1/ipto-ai-dmt-cli-linux-x64-0.1.0-alpha.1.tgz
 ```
 
-With current stable Rust:
+With current stable Rust, install from IPTO's public Cargo index:
+
+```sh
+cargo install --locked --index sparse+https://raw.githubusercontent.com/ipto-ai/dmt-cli/main/registry/ --version '=0.1.0-alpha.1' dmt-cli
+```
+
+Or build the tagged source:
 
 ```sh
 cargo install --locked --git https://github.com/ipto-ai/dmt-cli --tag v0.1.0-alpha.1 dmt-cli
