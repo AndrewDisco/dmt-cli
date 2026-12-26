@@ -1,0 +1,3 @@
+{
+  "dl": "https://github.com/ipto-ai/dmt-cli/releases/download/v{version}/{crate}-{version}.crate"
+}

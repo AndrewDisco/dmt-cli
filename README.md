@@ -19,9 +19,13 @@ Verify it against `SHA256SUMS`, extract it and add the directory containing
 
 | System | Packages |
 | --- | --- |
-| Windows x64 | ZIP, npm `win32-x64` |
-| macOS Apple Silicon or Intel | tar.gz, npm `darwin-arm64` or `darwin-x64` |
-| Linux x64 or ARM64 (glibc) | tar.gz, Debian `.deb`, npm `linux-x64` or `linux-arm64` |
+| Windows x64 | [ZIP](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.1/dmt-cli-0.1.0-alpha.1-windows-x64.zip) · [npm](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.1/ipto-ai-dmt-cli-win32-x64-0.1.0-alpha.1.tgz) |
+| macOS Apple Silicon | [tar.gz](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.1/dmt-cli-0.1.0-alpha.1-macos-arm64.tar.gz) · [npm](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.1/ipto-ai-dmt-cli-darwin-arm64-0.1.0-alpha.1.tgz) |
+| macOS Intel | [tar.gz](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.1/dmt-cli-0.1.0-alpha.1-macos-x64.tar.gz) · [npm](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.1/ipto-ai-dmt-cli-darwin-x64-0.1.0-alpha.1.tgz) |
+| Linux x64 (glibc) | [tar.gz](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.1/dmt-cli-0.1.0-alpha.1-linux-x64.tar.gz) · [Debian](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.1/dmt-cli-0.1.0-alpha.1-linux-x64.deb) · [npm](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.1/ipto-ai-dmt-cli-linux-x64-0.1.0-alpha.1.tgz) |
+| Linux ARM64 (glibc) | [tar.gz](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.1/dmt-cli-0.1.0-alpha.1-linux-arm64.tar.gz) · [Debian](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.1/dmt-cli-0.1.0-alpha.1-linux-arm64.deb) · [npm](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.1/ipto-ai-dmt-cli-linux-arm64-0.1.0-alpha.1.tgz) |
+
+[Agent Skill archive](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.1/dmt-cli-skill-0.1.0-alpha.1.tar.gz) · [Rust crate](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.1/dmt-cli-0.1.0-alpha.1.crate) · [Checksums](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.1/SHA256SUMS)
 
 With Node.js, install the matching `.tgz` from the release. For example, on Linux x64:
 
