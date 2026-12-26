@@ -3,6 +3,10 @@ on:
   push:
     tags: ['v*']
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Existing v-prefixed release tag to build (leave empty for artifacts only)
+        type: string
 permissions:
   contents: read
 jobs:
@@ -23,6 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: ${{ inputs.release_tag && format('refs/tags/{0}', inputs.release_tag) || github.ref }}
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
@@ -32,12 +37,14 @@ jobs:
       - name: Test MCP and package native binaries
         env:
           PLATFORM: ${{ matrix.target }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
         run: |
           exe=dmt-cli
           if [[ "$RUNNER_OS" = Windows ]]; then exe=dmt-cli.exe; fi
           node tests/mcp.mjs "target/release/$exe"
           version=$(target/release/$exe --version | cut -d' ' -f2 | tr -d '\r')
           if [[ "$GITHUB_REF_TYPE" = tag ]]; then test "$GITHUB_REF_NAME" = "v$version"; fi
+          if [[ -n "$RELEASE_TAG" ]]; then test "$RELEASE_TAG" = "v$version"; fi
           mkdir out bundle
           cp target/release/$exe LICENSE README.md bundle/
           cp -R skills examples bundle/
@@ -52,7 +59,8 @@ jobs:
             mkdir -p deb/DEBIAN deb/usr/bin deb/usr/share/doc/dmt-cli
             cp target/release/$exe deb/usr/bin/
             cp LICENSE deb/usr/share/doc/dmt-cli/copyright
-            printf 'Package: dmt-cli\nVersion: %s\nArchitecture: %s\nMaintainer: IPTO <noreply@github.com>\nDescription: IPTO DMT CLI and local MCP server\nDepends: libc6 (>= %s), libgcc-s1\n' "${version/-/~}" "$(dpkg --print-architecture)" "$(getconf GNU_LIBC_VERSION | cut -d' ' -f2)" > deb/DEBIAN/control
+            deb_version=$(printf '%s' "$version" | sed 's/-/~/')
+            printf 'Package: dmt-cli\nVersion: %s\nArchitecture: %s\nMaintainer: IPTO <noreply@github.com>\nDescription: IPTO DMT CLI and local MCP server\nDepends: libc6 (>= %s), libgcc-s1\n' "$deb_version" "$(dpkg --print-architecture)" "$(getconf GNU_LIBC_VERSION | cut -d' ' -f2)" > deb/DEBIAN/control
             dpkg-deb --root-owner-group --build deb "out/$base.deb"
             dpkg-deb -x "out/$base.deb" unpacked
             unpacked/usr/bin/dmt-cli validate examples/observations-offer.json
@@ -69,7 +77,7 @@ jobs:
           if-no-files-found: error
   release:
     needs: build
-    if: github.ref_type == 'tag'
+    if: github.ref_type == 'tag' || inputs.release_tag != ''
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -82,7 +90,8 @@ jobs:
         working-directory: out
         env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
         run: |
           test "$(ls -1 | wc -l)" = 14
           sha256sum * > SHA256SUMS
-          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --draft --prerelease --title "DMT CLI $GITHUB_REF_NAME" --generate-notes ./*
+          gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --draft --prerelease --title "DMT CLI $RELEASE_TAG" --generate-notes ./*
