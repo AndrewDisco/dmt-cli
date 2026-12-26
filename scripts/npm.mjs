@@ -11,7 +11,7 @@ copyFileSync(`target/release/${exe}`, `npm-bundle/${exe}`);
 for (const doc of ["README.md", "LICENSE", "skills/dmt-cli/SKILL.md"])
   copyFileSync(doc, `npm-bundle/${doc.split("/").at(-1)}`);
 writeFileSync("npm-bundle/package.json", JSON.stringify({
-  name, version, description: "IPTO DMT CLI and local MCP server", license: "MIT",
+  name, version, description: "Check data quality, prepare offers and verify deliveries locally with your AI assistant.", license: "MIT",
   os: [platform], cpu: [arch], repository: "github:ipto-ai/dmt-cli",
   bin: { "dmt-cli": "run.cjs" }
 }, null, 2));
