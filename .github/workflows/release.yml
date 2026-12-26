@@ -1,0 +1,88 @@
+name: Package DMT CLI
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-22.04, target: linux-x64 }
+          - { os: ubuntu-24.04-arm, target: linux-arm64 }
+          - { os: macos-15, target: macos-arm64 }
+          - { os: macos-15-intel, target: macos-x64 }
+          - { os: windows-latest, target: windows-x64 }
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: cargo test --locked --release
+      - run: cargo build --locked --release
+      - name: Test MCP and package native binaries
+        env:
+          PLATFORM: ${{ matrix.target }}
+        run: |
+          exe=dmt-cli
+          if [[ "$RUNNER_OS" = Windows ]]; then exe=dmt-cli.exe; fi
+          node tests/mcp.mjs "target/release/$exe"
+          version=$(target/release/$exe --version | cut -d' ' -f2 | tr -d '\r')
+          if [[ "$GITHUB_REF_TYPE" = tag ]]; then test "$GITHUB_REF_NAME" = "v$version"; fi
+          mkdir out bundle
+          cp target/release/$exe LICENSE README.md bundle/
+          cp -R skills examples bundle/
+          base="dmt-cli-$version-$PLATFORM"
+          if [[ "$RUNNER_OS" = Windows ]]; then
+            7z a "out/$base.zip" ./bundle/*
+          else
+            tar czf "out/$base.tar.gz" -C bundle .
+          fi
+          node scripts/npm.mjs "$version"
+          if [[ "$RUNNER_OS" = Linux ]]; then
+            mkdir -p deb/DEBIAN deb/usr/bin deb/usr/share/doc/dmt-cli
+            cp target/release/$exe deb/usr/bin/
+            cp LICENSE deb/usr/share/doc/dmt-cli/copyright
+            printf 'Package: dmt-cli\nVersion: %s\nArchitecture: %s\nMaintainer: IPTO <noreply@github.com>\nDescription: IPTO DMT CLI and local MCP server\nDepends: libc6 (>= %s), libgcc-s1\n' "${version/-/~}" "$(dpkg --print-architecture)" "$(getconf GNU_LIBC_VERSION | cut -d' ' -f2)" > deb/DEBIAN/control
+            dpkg-deb --root-owner-group --build deb "out/$base.deb"
+            dpkg-deb -x "out/$base.deb" unpacked
+            unpacked/usr/bin/dmt-cli validate examples/observations-offer.json
+          fi
+          if [[ "$PLATFORM" = linux-x64 ]]; then
+            cargo package --locked --no-verify
+            cp target/package/*.crate out/
+            tar czf "out/dmt-cli-skill-$version.tar.gz" -C skills dmt-cli
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.target }}
+          path: out/*
+          if-no-files-found: error
+  release:
+    needs: build
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - name: Stage release for review
+        working-directory: out
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(ls -1 | wc -l)" = 14
+          sha256sum * > SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --draft --prerelease --title "DMT CLI $GITHUB_REF_NAME" --generate-notes ./*

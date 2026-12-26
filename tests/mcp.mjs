@@ -1,13 +1,17 @@
-import { spawn } from "node:child_process";
+import { spawn, execFileSync } from "node:child_process";
 import { createInterface } from "node:readline";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const offer = JSON.parse(readFileSync("examples/observations-offer.json"));
 for (const configured of [true, false]) {
-  const args = ["mcp", "--file", "examples/observations.csv"];
+  const args = ["mcp-config", "--file", "examples/observations.csv"];
   if (configured) args.push("--offer", "examples/observations-offer.json", "--metadata", "examples/metadata.json");
-  const proc = spawn(process.argv[2] ?? "target/debug/dmt-cli", args, { stdio: ["pipe", "pipe", "inherit"] });
+  const binary = process.argv[2] ?? "target/debug/dmt-cli";
+  assert.equal(execFileSync(binary, ["skill"], {encoding:"utf8"}).replaceAll("\r\n","\n"),
+    readFileSync("skills/dmt-cli/SKILL.md","utf8").replaceAll("\r\n","\n"));
+  const config = JSON.parse(execFileSync(binary,args)).mcpServers["ipto-dmt"];
+  const proc = spawn(config.command, config.args, { stdio: ["pipe", "pipe", "inherit"] });
   const timer = setTimeout(() => proc.kill(), 15000);
   const lines = createInterface({ input: proc.stdout })[Symbol.asyncIterator]();
   const send = msg => proc.stdin.write(JSON.stringify({ jsonrpc: "2.0", ...msg }) + "\n");
@@ -44,6 +48,10 @@ for (const configured of [true, false]) {
       assert.equal(attempt.result.content[0].text, profile);
     const checked = await call("dmt_verify");
     const draft = await call("dmt_draft");
+    if (process.env.DMT_DEMO && configured) {
+      console.log(JSON.stringify({protocol: hello.protocolVersion, tools: tools.map(t => t.name).sort(),
+        profile: JSON.parse(profile), verification: JSON.parse(checked.content[0].text)}));
+    }
     if (configured) {
       assert.equal(JSON.parse(checked.content[0].text).matches, true);
       assert.deepEqual(JSON.parse(draft.content[0].text), offer);

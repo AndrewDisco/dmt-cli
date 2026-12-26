@@ -2,3 +2,9 @@
 /.env*
 /.vscode/
 /local/
+/out/
+/bundle/
+/npm-bundle/
+/smoke/
+/deb/
+/unpacked/

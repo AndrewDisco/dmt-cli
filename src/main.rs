@@ -19,6 +19,10 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
+    /// Print the embedded Agent Skill as Markdown.
+    Skill,
+    /// Print a local MCP host configuration without changing settings.
+    McpConfig(Snapshot),
     /// Return the fingerprint and structural CSV metrics.
     Profile { file: PathBuf },
     /// Validate an exported offer without displaying seller information.
@@ -28,16 +32,19 @@ enum Command {
     /// Compare a delivery against a desktop offer. Exit 1 on mismatch.
     Verify { offer: PathBuf, file: PathBuf },
     /// Serve a read-only snapshot over MCP stdio. Restart to refresh.
-    Mcp {
-        #[arg(long)]
-        file: PathBuf,
-        /// Optional desktop offer. Determines whether to score the file as CSV.
-        #[arg(long)]
-        offer: Option<PathBuf>,
-        /// Optional metadata explicitly approved for disclosure to the MCP client.
-        #[arg(long)]
-        metadata: Option<PathBuf>,
-    },
+    Mcp(Snapshot),
+}
+
+#[derive(clap::Args)]
+struct Snapshot {
+    #[arg(long)]
+    file: PathBuf,
+    /// Optional desktop offer. Determines whether to score the file as CSV.
+    #[arg(long)]
+    offer: Option<PathBuf>,
+    /// Optional metadata explicitly approved for disclosure to the MCP client.
+    #[arg(long)]
+    metadata: Option<PathBuf>,
 }
 
 #[derive(Clone)]
@@ -87,6 +94,25 @@ impl ServerHandler for Agent {
 
 async fn run() -> Result<Option<Value>> {
     Ok(Some(match Cli::parse().command {
+        Command::Skill => {
+            print!("{}", include_str!("../skills/dmt-cli/SKILL.md"));
+            return Ok(None);
+        }
+        Command::McpConfig(s) => {
+            let mut args = vec![PathBuf::from("mcp")];
+            for (flag, path) in [
+                ("--file", Some(s.file)),
+                ("--offer", s.offer),
+                ("--metadata", s.metadata),
+            ] {
+                if let Some(path) = path {
+                    anyhow::ensure!(path.is_file(), "Expected a regular file for {flag}");
+                    args.push(flag.into());
+                    args.push(std::path::absolute(path)?);
+                }
+            }
+            json!({"mcpServers":{"ipto-dmt":{"command":std::env::current_exe()?,"args":args}}})
+        }
         Command::Profile { file } => profile(&file, None)?,
         Command::Validate { offer: path } => {
             offer(&document(&path)?)?;
@@ -94,11 +120,11 @@ async fn run() -> Result<Option<Value>> {
         }
         Command::Draft { file, metadata } => draft(&profile(&file, None)?, &document(&metadata)?)?,
         Command::Verify { offer: path, file } => verify(&file, &document(&path)?)?,
-        Command::Mcp {
+        Command::Mcp(Snapshot {
             file,
             offer: path,
             metadata,
-        } => {
+        }) => {
             let listing = path.map(|p| offer(&document(&p)?)).transpose()?;
             let profile = profile(&file, listing.as_ref().map(|o| !o["score"].is_null()))?;
             let agent = Agent {

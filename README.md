@@ -1,15 +1,42 @@
 # dmt-cli
 
-**Private preview · Powered by [IPTO](https://www.ipto.ai) · MIT**
+**Rust CLI, MCP server and Agent Skill for the [IPTO data network](https://www.ipto.ai).**
+
+[Download v0.1.0-alpha.1](https://github.com/ipto-ai/dmt-cli/releases/tag/v0.1.0-alpha.1) · [Agent setup](#agent-skill) · [MCP](#mcp-over-stdio) · [Contribute](CONTRIBUTING.md) · [MIT](LICENSE)
 
 Use the [DMT desktop](https://github.com/ipto-ai/dmt) v1 offer format from Rust,
 shell automation or an MCP client. The CLI runs locally. It never starts a network
 listener, modifies the desktop workspace, publishes listings or transfers data.
 The desktop owner reviews drafts and decides what to share.
 
-## Install from the private repository
+![CLI output for the sample CSV, offer validation and successful delivery check](docs/images/terminal.png)
 
-With GitHub CLI access and current stable Rust:
+## Install
+
+Download an archive from [GitHub Releases](https://github.com/ipto-ai/dmt-cli/releases/tag/v0.1.0-alpha.1).
+Verify it against `SHA256SUMS`, extract it and add the directory containing
+`dmt-cli` to `PATH`. Alpha binaries are unsigned.
+
+| System | Packages |
+| --- | --- |
+| Windows x64 | ZIP, npm `win32-x64` |
+| macOS Apple Silicon or Intel | tar.gz, npm `darwin-arm64` or `darwin-x64` |
+| Linux x64 or ARM64 (glibc) | tar.gz, Debian `.deb`, npm `linux-x64` or `linux-arm64` |
+
+With Node.js, install the matching `.tgz` from the release. For example, on Linux x64:
+
+```sh
+npm install -g https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.1/ipto-ai-dmt-cli-linux-x64-0.1.0-alpha.1.tgz
+```
+
+With current stable Rust:
+
+```sh
+cargo install --locked --git https://github.com/ipto-ai/dmt-cli --tag v0.1.0-alpha.1 dmt-cli
+dmt-cli --version
+```
+
+For development and the synthetic examples:
 
 ```sh
 gh repo clone ipto-ai/dmt-cli
@@ -18,8 +45,23 @@ cargo install --locked --path .
 dmt-cli --help
 ```
 
-`dmt-cli` is a standalone binary. The `dmt` npm command downloads desktop installers.
-This repository has `publish = false` and no release automation.
+`dmt-cli` is a standalone binary. The separate `dmt` npm command downloads desktop installers.
+
+## Agent Skill
+
+Copy [skills/dmt-cli](skills/dmt-cli/SKILL.md) into your agent's skills directory,
+or extract the release's `dmt-cli-skill` archive there. For hosts that discover
+project skills under `.agents/skills`, run this in the project on a POSIX shell:
+
+```sh
+mkdir -p .agents/skills/dmt-cli
+dmt-cli skill > .agents/skills/dmt-cli/SKILL.md
+```
+
+Restart the agent and ask: “Use dmt-cli to verify the selected delivery against
+the supplied offer. Report the result without disclosing rows or seller details.”
+The skill contains instructions. Provide either the local executable with
+authorized file access or a configured MCP server.
 
 ## Try a complete workflow
 
@@ -47,6 +89,17 @@ include information you have permission to share. A match checks bytes and stati
 it cannot establish seller identity, consent, payment or rights.
 
 ## MCP over stdio
+
+Generate the following configuration from the sample directory's parent. This
+prints the absolute paths locally. Review them before adding to your host settings.
+
+```sh
+dmt-cli mcp-config --file examples/observations.csv --offer examples/observations-offer.json
+```
+
+![A live MCP test session showing tool discovery, profile statistics and the verification result](docs/images/mcp.png)
+
+Both screenshots render real output from the [CLI and MCP smoke test](scripts/screenshots.cjs).
 
 Configure your MCP host with absolute paths. On Windows use `dmt-cli.exe` and
 forward slashes or escaped backslashes. Adapt the top-level config key to the host.
