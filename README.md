@@ -115,6 +115,16 @@ it cannot establish seller identity, consent, payment or rights.
 
 ## MCP over stdio
 
+To test with the official MCP Inspector CLI, run these optional commands from the checkout root with Node 22+ and npm. Replace `TEMP_PREFIX` in both lines with the same empty directory outside the checkout. Only the install needs network access.
+
+```sh
+cargo build --locked
+npm install --prefix TEMP_PREFIX --ignore-scripts @modelcontextprotocol/inspector@2.21.0
+node tests/inspector.mjs TEMP_PREFIX
+```
+
+The test starts a fresh stdio connection per request using the fictional observations and offer. It expects three tools, a score of 89, a match, a refused draft without metadata (Inspector status 5), then a fingerprint mismatch after one byte changes in a temporary copy. It prints only a summary. Remove the temporary install when finished.
+
 Generate the following configuration from the sample directory's parent. This
 prints the absolute paths locally. Review them before adding to your host settings.
 
