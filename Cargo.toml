@@ -7,7 +7,7 @@ categories = ["command-line-utilities", "development-tools"]
 exclude = ["/docs/images/", "/.github/", "/scripts/", "/registry/"]
 license = "MIT"
 repository = "https://github.com/ipto-ai/dmt-cli"
-description = "Rust CLI, MCP server and Agent Skill for local IPTO DMT profiles, offer drafts and delivery verification"
+description = "Check data quality, prepare offers and verify deliveries locally with your AI assistant."
 
 [dependencies]
 anyhow = "1"

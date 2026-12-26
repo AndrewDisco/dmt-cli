@@ -1,12 +1,15 @@
 # dmt-cli
 
-**Rust CLI, MCP server and Agent Skill for the [IPTO data network](https://www.ipto.ai).**
+**Check data quality, prepare offers and catch changed deliveries with your AI assistant.**
 
 [Download v0.1.0-alpha.1](https://github.com/ipto-ai/dmt-cli/releases/tag/v0.1.0-alpha.1) · [Agent setup](#agent-skill) · [MCP](#mcp-over-stdio) · [Contribute](CONTRIBUTING.md) · [MIT](LICENSE)
 
-Use the [DMT desktop](https://github.com/ipto-ai/dmt) v1 offer format from Rust,
-shell automation or an MCP client. The CLI runs locally. It never starts a network
-listener, modifies the desktop workspace, publishes listings or transfers data.
+Verify the file you received against an offer from [DMT desktop](https://github.com/ipto-ai/dmt)
+or [DMT Mobile](https://github.com/ipto-ai/dmt-mobile). Your files stay local.
+With permission to train, you can use the verified delivery in
+[RL-studio](https://github.com/ipto-ai/RL-studio) to test decisions on unseen examples.
+
+Powered by [IPTO](https://www.ipto.ai).
 The desktop owner reviews drafts and decides what to share.
 
 ![CLI output for the sample CSV, offer validation and successful delivery check](docs/images/terminal.png)
