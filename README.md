@@ -13,6 +13,7 @@ With permission to train, you can use the verified delivery in
 
 Powered by [IPTO](https://www.ipto.ai).
 The desktop owner reviews drafts and decides what to share.
+See [Local storage](#local-storage) to manage the same library from your terminal.
 
 ![CLI output for the sample CSV, offer validation and successful delivery check](docs/images/terminal.png)
 
@@ -61,6 +62,60 @@ dmt-cli --help
 ```
 
 `dmt-cli` is a standalone binary. The separate `dmt` npm command downloads desktop installers.
+
+## Local storage
+
+Available from `main` using the development install above. CLI alpha.1 and
+desktop alpha.2 predate shared storage. **Open the updated desktop first** to
+migrate older webview records. Close it before editing the library from the CLI
+and reopen it to see changes. For a new desktop library, pass `storage --init`
+on the first write. The CLI does not migrate webview data.
+
+```sh
+dmt-cli storage status
+dmt-cli storage status --show-path
+```
+
+Status reports counts, workspace bytes, total indexed source bytes, free disk
+space and a low-space warning. The 32 MiB limit covers profiles and offers.
+Only `--show-path` prints the workspace location.
+
+Try the full workflow in a separate directory from the repository root:
+
+```sh
+dmt-cli storage --dir demo-library import examples/observations.csv examples/metadata.json
+dmt-cli storage --dir demo-library add-offer examples/observations-offer.json
+dmt-cli storage --dir demo-library backup demo-backup.json
+dmt-cli storage --dir demo-library clean unlisted
+dmt-cli storage --dir demo-library clean unlisted --apply
+dmt-cli storage --dir demo-library restore demo-backup.json
+dmt-cli storage --dir demo-library restore demo-backup.json --apply
+```
+
+Omit `--dir demo-library` to use the desktop library. `import` saves profiles
+for selected files and keeps the existing record for duplicate fingerprints.
+The CLI scores supported CSVs and records fingerprints and sizes for other
+files. It preserves desktop media statistics on restore. If a file fails
+validation the whole import is cancelled. `add-offer` stores a validated local
+offer. Sharing, licensing decisions and phone approvals remain with the owner.
+
+`clean` accepts `unlisted` (profiles without matching offers), `profiles`,
+`offers` or `all`. Both cleanup and replacement restore preview before/after
+counts by default. Review them and back up first. `--apply` acts on the
+current workspace. Writes use the desktop lock, recheck the loaded bytes
+and replace the file atomically. Originals, saved phone downloads and AI
+settings stay separate.
+
+**Protect backups and recovery copies.** They are unencrypted and can include
+filenames, seller contacts and terms. Choose a new filename outside the library.
+Back up originals separately. Restore only trusted files; format checks cannot
+prove ownership or training permission. For damaged records, `storage recover
+raw.bin` saves the original bytes. To replace unreadable records, `storage
+restore trusted.json --apply --preserve-invalid old.bin` requires a fresh
+recovery copy. Preserve files over 32 MiB manually.
+
+The existing `profile`, `draft`, `validate` and `verify` commands remain
+stateless. MCP has no access to storage commands.
 
 ## Agent Skill
 

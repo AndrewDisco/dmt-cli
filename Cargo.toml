@@ -12,6 +12,10 @@ description = "Check data quality, prepare offers and verify deliveries locally 
 [dependencies]
 anyhow = "1"
 clap = { version = "4", features = ["derive"] }
+dirs = "7"
+fs2 = "0.4"
+tempfile = "3"
+serde = { version = "1", features = ["derive"] }
 rmcp = { version = "3.17", features = ["transport-io"] }
 serde_json = "1"
 sha2 = "0.10"
