@@ -78,6 +78,17 @@ the supplied offer. Report the result without disclosing rows or seller details.
 The skill contains instructions. Provide either the local executable with
 authorized file access or a configured MCP server.
 
+## Check the delivery from The Data Merchants
+
+[Chapter 9 of *The Data Merchants*](https://github.com/ipto-ai/the-data-merchants#try-chapter-9-with-the-tools) asks what a lab can independently check. Take the [fictional finance CSV](https://github.com/ipto-ai/RL-studio/blob/v0.1.0-alpha.2/examples/finance.csv) and its [DMT desktop offer](https://github.com/ipto-ai/dmt#prepare-the-delivery-from-the-data-merchants). Save both in the same directory and run:
+
+```sh
+dmt-cli profile finance.csv
+dmt-cli verify finance-offer.json finance.csv
+```
+
+Expect 48 records and three columns. Change one amount in a copy called `edited.csv` and run `dmt-cli verify finance-offer.json edited.csv`. The fingerprint should fail even if the structural score stays at 100. Keep the original, resolve discrepancies with the contributor and confirm training rights before [testing the policy](https://github.com/ipto-ai/RL-studio#reproduce-the-book-experiment).
+
 ## Try a complete workflow
 
 ```sh
