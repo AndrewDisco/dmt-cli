@@ -13,6 +13,6 @@ description = "Check data quality, prepare offers and verify deliveries locally 
 anyhow = "1"
 clap = { version = "4", features = ["derive"] }
 rmcp = { version = "3.17", features = ["transport-io"] }
-serde_json = "1"
+serde_json = { version = "1", features = ["raw_value"] }
 sha2 = "0.10"
 tokio = { version = "1", features = ["rt-multi-thread", "macros"] }

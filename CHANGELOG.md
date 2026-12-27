@@ -5,6 +5,7 @@
 ## Unreleased
 
 - Added an opt-in MCP Inspector test and pinned cross-app verification. Documented installation through the GitHub-hosted Cargo index and mobile delivery checks.
+- Offer and metadata files accept equivalent spellings of a whole `usdCents` value, such as `1200.0` and `1.2e3`, and export the same integer. Fractional cents are rejected without rounding.
 
 ## [v0.1.0-alpha.1](https://github.com/ipto-ai/dmt-cli/releases/tag/v0.1.0-alpha.1) — 2026-12-26
 
