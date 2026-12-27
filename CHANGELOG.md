@@ -1,6 +1,12 @@
 # Changelog
 
-## 0.1.0-alpha.1
+[Release plan](RELEASES.md) · [Published releases](https://github.com/ipto-ai/dmt-cli/releases)
+
+## Unreleased
+
+- Added an opt-in MCP Inspector test and pinned cross-app verification. Documented installation through the GitHub-hosted Cargo index and mobile delivery checks.
+
+## [v0.1.0-alpha.1](https://github.com/ipto-ai/dmt-cli/releases/tag/v0.1.0-alpha.1) — 2026-12-26
 
 First public preview. Local Rust file profiles, DMT v1 offer validation and
 drafting, delivery checks, a read-only stdio MCP server, generated configuration

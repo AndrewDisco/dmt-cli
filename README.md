@@ -4,6 +4,8 @@
 
 [Download v0.1.0-alpha.1](https://github.com/ipto-ai/dmt-cli/releases/tag/v0.1.0-alpha.1) · [Agent setup](#agent-skill) · [MCP](#mcp-over-stdio) · [Contribute](CONTRIBUTING.md) · [MIT](LICENSE)
 
+[Changelog](CHANGELOG.md) · [Release plan](RELEASES.md) · Related resources: [AI Data Provenance](https://github.com/ipto-ai/awesome-ai-data-provenance#readme)
+
 Verify the file you received against an offer from [DMT desktop](https://github.com/ipto-ai/dmt)
 or [DMT Mobile](https://github.com/ipto-ai/dmt-mobile). Your files stay local.
 With permission to train, you can use the verified delivery in
