@@ -1,8 +1,13 @@
 //! Read-only, local DMT desktop v1 interoperability.
 use anyhow::{Result, ensure};
-use serde_json::{Value, json};
+use serde_json::{Value, json, value::RawValue};
 use sha2::{Digest, Sha256};
-use std::{collections::HashSet, fs::File, io::Read, path::Path};
+use std::{
+    collections::{HashMap, HashSet},
+    fs::File,
+    io::Read,
+    path::Path,
+};
 
 const MIB: usize = 1024 * 1024;
 const TABLE: usize = 8 * MIB;
@@ -23,8 +28,38 @@ fn read(path: &Path, limit: usize) -> Result<Vec<u8>> {
 }
 
 pub fn document(path: &Path) -> Result<Value> {
-    let bytes = read(path, 16384)?;
-    serde_json::from_slice(&bytes).map_err(|_| anyhow::anyhow!("Invalid JSON document"))
+    parse(&read(path, 16384)?)
+}
+
+/// Parse an offer or metadata document. Equivalent spellings of a whole
+/// `usdCents` value, such as `1200.0` and `1.2e3`, become the same integer.
+pub fn parse(bytes: &[u8]) -> Result<Value> {
+    let invalid = |_| anyhow::anyhow!("Invalid JSON document");
+    let mut value: Value = serde_json::from_slice(bytes).map_err(invalid)?;
+    if value["usdCents"].is_f64() {
+        let fields: HashMap<String, &RawValue> = serde_json::from_slice(bytes).map_err(invalid)?;
+        if let Some(cents) = fields.get("usdCents").and_then(|raw| whole(raw.get())) {
+            value["usdCents"] = json!(cents);
+        }
+    }
+    Ok(value)
+}
+
+// Read the exact decimal text. Going through f64 would round
+// 1200.00000000000000001 to 1200 and hide a fractional cent.
+fn whole(number: &str) -> Option<u64> {
+    let (mantissa, exponent) = number.split_once(['e', 'E']).unwrap_or((number, "0"));
+    let (units, fraction) = mantissa.split_once('.').unwrap_or((mantissa, ""));
+    let digits = format!("{units}{fraction}");
+    let significant = digits.trim_end_matches('0');
+    let trailing = digits.len() - significant.len();
+    let zeros = exponent
+        .parse::<i64>()
+        .ok()?
+        .checked_add(trailing as i64 - fraction.len() as i64)?;
+    // A negative count leaves a fraction. No u64 has more than 19 trailing zeros.
+    let zeros = usize::try_from(zeros).ok().filter(|n| *n <= 19)?;
+    format!("{significant}{}", "0".repeat(zeros)).parse().ok()
 }
 
 pub fn profile(path: &Path, csv: Option<bool>) -> Result<Value> {
