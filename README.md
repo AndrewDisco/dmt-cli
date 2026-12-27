@@ -6,6 +6,8 @@
 
 [Changelog](CHANGELOG.md) · [Release plan](RELEASES.md) · Related resources: [AI Data Provenance](https://github.com/ipto-ai/awesome-ai-data-provenance#readme)
 
+[Shared IPTO roadmap](https://github.com/ipto-ai/.github/blob/main/ROADMAP.md#one-delivery-across-11-projects) · [Compare terminal and MCP verdicts on a signed receipt](https://github.com/ipto-ai/dmt-cli/issues/46)
+
 Verify the file you received against an offer from [DMT desktop](https://github.com/ipto-ai/dmt)
 or [DMT Mobile](https://github.com/ipto-ai/dmt-mobile). Your files stay local.
 With permission to train, you can use the verified delivery in
