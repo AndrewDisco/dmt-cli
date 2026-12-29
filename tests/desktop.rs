@@ -1,4 +1,4 @@
-use dmt_cli::{assess, draft, offer, verify};
+use dmt_cli::{assess, draft, offer, parse, verify};
 use serde_json::{Value, json};
 use std::{fs, path::Path, process::Command};
 
@@ -72,6 +72,70 @@ fn offer_constraints() {
     assert!(o["count"].is_null());
     o.as_object_mut().unwrap().remove("count");
     assert!(offer(&o).is_err());
+}
+
+fn priced(spelling: &str) -> anyhow::Result<Value> {
+    let mut o = listing();
+    o["usdCents"] = json!("PRICE");
+    offer(&parse(
+        o.to_string().replace("\"PRICE\"", spelling).as_bytes(),
+    )?)
+}
+
+#[test]
+fn equivalent_price_spellings_export_the_same_integer() {
+    for (cents, spellings) in [
+        (1, &["1", "1.0", "0.01e2", "10e-1"][..]),
+        (
+            1200,
+            &[
+                "1200",
+                "1200.0",
+                "1.2e3",
+                "1.2E+3",
+                "12e2",
+                "0.0012e6",
+                "120000e-2",
+            ],
+        ),
+        (999_999_999, &["999999999", "999999999.0", "9.99999999e8"]),
+    ] {
+        let mut expected = listing();
+        expected["usdCents"] = json!(cents);
+        for spelling in spellings {
+            let exported = priced(spelling).unwrap();
+            assert_eq!(exported.to_string(), expected.to_string(), "{spelling}");
+        }
+    }
+}
+
+#[test]
+fn rejects_fractional_or_out_of_range_prices() {
+    for spelling in [
+        // Rounds to 1200 as an f64, so it must be judged by its text.
+        "1200.00000000000000001",
+        "120000000000000000000001e-20",
+        "1200.5",
+        "1.2005e3",
+        "12e-1",
+        "0.99999999999999999999",
+        "999999999.00000000000001",
+        "0",
+        "0.0",
+        "-0.0",
+        "0e5",
+        "-1200",
+        "-1.2e3",
+        "1000000000",
+        "1e9",
+        "1e20",
+        "1e400",
+        "1e-99999999999999999999",
+        "\"1200\"",
+        "null",
+    ] {
+        assert!(priced(spelling).is_err(), "{spelling}");
+    }
 }
 
 #[test]

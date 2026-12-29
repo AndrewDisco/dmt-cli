@@ -1,18 +1,24 @@
 [package]
 name = "dmt-cli"
-version = "0.1.0-alpha.1"
+version = "0.1.0-alpha.2"
 edition = "2024"
 keywords = ["cli", "mcp", "agents", "csv", "ipto"]
 categories = ["command-line-utilities", "development-tools"]
 exclude = ["/docs/images/", "/.github/", "/scripts/", "/registry/"]
 license = "MIT"
 repository = "https://github.com/ipto-ai/dmt-cli"
-description = "Rust CLI, MCP server and Agent Skill for local IPTO DMT profiles, offer drafts and delivery verification"
+description = "Check data quality, prepare offers and verify deliveries locally with your AI assistant."
 
 [dependencies]
+reqwest = { version = "0.13", default-features = false, features = ["json", "native-tls"] }
+keyring = { version = "3.6", features = ["apple-native", "windows-native", "sync-secret-service", "crypto-rust", "vendored"] }
 anyhow = "1"
 clap = { version = "4", features = ["derive"] }
+dirs = "7"
+fs2 = "0.4"
+tempfile = "3"
+serde = { version = "1", features = ["derive"] }
 rmcp = { version = "3.17", features = ["transport-io"] }
-serde_json = "1"
+serde_json = { version = "1", features = ["raw_value"] }
 sha2 = "0.10"
-tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time"] }

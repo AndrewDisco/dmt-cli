@@ -1,4 +1,4 @@
 # Maintainers
 
-- Dipankar Sarkar ([@dipankar](https://github.com/dipankar))
+- [Dipankar Sarkar](https://github.com/dipankar) ([@dipankar](https://github.com/dipankar))
 - Abhishek Krishna ([@abhicris](https://github.com/abhicris))

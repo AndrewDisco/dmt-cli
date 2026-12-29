@@ -9,6 +9,9 @@ use rmcp::{
 };
 use serde_json::{Value, json};
 use std::{path::PathBuf, process::ExitCode};
+mod network;
+mod network_cli;
+mod storage;
 
 #[derive(Parser)]
 #[command(version, about)]
@@ -19,6 +22,10 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
+    /// Connect to the IPTO supplier network.
+    Network(network_cli::Network),
+    /// Manage the local DMT desktop workspace, backups and cleanup.
+    Storage(storage::Storage),
     /// Print the embedded Agent Skill as Markdown.
     Skill,
     /// Print a local MCP host configuration without changing settings.
@@ -94,6 +101,8 @@ impl ServerHandler for Agent {
 
 async fn run() -> Result<Option<Value>> {
     Ok(Some(match Cli::parse().command {
+        Command::Network(n) => n.run().await?,
+        Command::Storage(options) => options.run()?,
         Command::Skill => {
             print!("{}", include_str!("../skills/dmt-cli/SKILL.md"));
             return Ok(None);
