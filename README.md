@@ -19,6 +19,45 @@ See [Local storage](#local-storage) to manage the same library from your termina
 
 ![CLI output for the sample CSV, offer validation and successful delivery check](docs/images/terminal.png)
 
+## IPTO Network (source builds)
+
+Use `network` for an invited business or individual account. Local file checks, direct offers, storage and the read-only MCP server remain available offline. Network commands are separate from MCP. These commands require the v1 supplier API; the older alpha downloads do not contain them.
+
+```sh
+dmt-cli network login
+dmt-cli network me
+dmt-cli network profile
+dmt-cli network listings
+dmt-cli network requests
+dmt-cli network request REQUEST_ID
+dmt-cli network responses
+dmt-cli network drives
+dmt-cli network offers
+dmt-cli network orders
+dmt-cli network logout
+```
+
+Open the printed address and type the code from your own terminal. Check the supplier and app before approving. The code lasts 15 minutes. Results are JSON on stdout. The OS credential store must be unlocked; on Linux use a Secret Service provider. Sign out or revoke the device under **Account → Connected apps**. To use a local Worker set `IPTO_NETWORK_ENV=local`; use `test` or `next-test` for isolated servers. Unset selects `https://network.ipto.ai`.
+
+Save **only reviewed metadata** in `listing.json`, for example:
+
+```json
+{"name":"Synthetic invoice decisions","kind":"dataset","summary":"Fictional invoice review cases","modality":"tabular","languages":["en"],"volume":"100","volume_unit":"records","personal_data":"none","rights_basis":"owned"}
+```
+
+`network me` lists allowed categories. Check rights and privacy independently. Keep personal information, paths and filenames out of free text. `draft`, `submit` and `respond` preview locally until you pass `--confirm`:
+
+```sh
+dmt-cli network draft listing.json
+dmt-cli network draft listing.json --confirm
+dmt-cli network listings
+dmt-cli network submit LISTING_ID --updated-at TIMESTAMP --confirm
+dmt-cli network respond REQUEST_ID response.json
+dmt-cli network respond REQUEST_ID response.json --confirm
+```
+
+Use the exact `updated_at` from the reviewed listing. The draft stays private until separately submitted and reviewed. For `response.json`, use a note such as `{"note":"We can supply 100 fictional examples","price":2,"price_unit":"record","currency":"USD"}`. Optionally add a `listing_id` from the same account. Replying does not send a sample or bind a sale. Edit an existing response, sign contracts and review delivery in the supplier website.
+
 ## Install
 
 Download an archive from [GitHub Releases](https://github.com/ipto-ai/dmt-cli/releases/tag/v0.1.0-alpha.1).
@@ -248,8 +287,8 @@ Files must be nonempty and at most 64 MiB. UTF-8 comma-separated `.csv` files up
 8 MiB are scored using the desktop completeness, row uniqueness and width formula.
 Limits: 100,000 records, 256 columns and one million rectangular cells.
 Other inputs receive a fingerprint and null table fields. JSON inputs are limited
-to 16 KiB. This preview does not extract media duration, run Mullama, access phone
-sessions or implement network trading. The Rust CSV reader is independent of
+to 16 KiB. Local commands do not extract media duration, run Mullama, access phone
+sessions or use supplier credentials. The Rust CSV reader is independent of
 Papa Parse; unusual quoting and mixed line endings may differ.
 
 Rust callers can import `dmt_cli::{assess, draft, offer, verify}` through a local
