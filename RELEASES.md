@@ -6,7 +6,7 @@
 
 Includes IPTO Network metadata previews, shared desktop storage and whole-cent price handling. Connected supplier commands await deployment of the v1 API. See the [changelog](CHANGELOG.md) for details.
 
-## Follow-up — Make the assistant’s verdict reproducible
+## Follow-up for [v0.1.0-alpha.2](https://github.com/ipto-ai/dmt-cli/milestone/1) — Make the assistant’s verdict reproducible
 
 Compare CLI and MCP mismatch explanations and demonstrate how a fixed snapshot behaves after the source changes.
 
