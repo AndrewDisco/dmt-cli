@@ -2,7 +2,7 @@
 
 **Check data quality, prepare offers and catch changed deliveries with your AI assistant.**
 
-[Download v0.1.0-alpha.1](https://github.com/ipto-ai/dmt-cli/releases/tag/v0.1.0-alpha.1) · [Agent setup](#agent-skill) · [MCP](#mcp-over-stdio) · [Contribute](CONTRIBUTING.md) · [MIT](LICENSE)
+[Download v0.1.0-alpha.2](https://github.com/ipto-ai/dmt-cli/releases/tag/v0.1.0-alpha.2) · [Agent setup](#agent-skill) · [MCP](#mcp-over-stdio) · [Contribute](CONTRIBUTING.md) · [MIT](LICENSE)
 
 [Changelog](CHANGELOG.md) · [Release plan](RELEASES.md) · Related resources: [AI Data Provenance](https://github.com/ipto-ai/awesome-ai-data-provenance#readme)
 
@@ -19,9 +19,9 @@ See [Local storage](#local-storage) to manage the same library from your termina
 
 ![CLI output for the sample CSV, offer validation and successful delivery check](docs/images/terminal.png)
 
-## IPTO Network (source builds)
+## IPTO Network
 
-Use `network` for an invited business or individual account. Local file checks, direct offers, storage and the read-only MCP server remain available offline. Network commands are separate from MCP. These commands require the v1 supplier API; the older alpha downloads do not contain them.
+**Connected commands require the v1 supplier API, which is pending deployment.** Alpha.2 includes `network` for invited business and individual accounts. You can preview metadata locally now. Local file checks, direct offers, storage and the read-only MCP server remain available offline. Network commands are separate from MCP.
 
 ```sh
 dmt-cli network login
@@ -60,36 +60,36 @@ Use the exact `updated_at` from the reviewed listing. The draft stays private un
 
 ## Install
 
-Download an archive from [GitHub Releases](https://github.com/ipto-ai/dmt-cli/releases/tag/v0.1.0-alpha.1).
+Download an archive from [GitHub Releases](https://github.com/ipto-ai/dmt-cli/releases/tag/v0.1.0-alpha.2).
 Verify it against `SHA256SUMS`, extract it and add the directory containing
 `dmt-cli` to `PATH`. Alpha binaries are unsigned.
 
 | System | Packages |
 | --- | --- |
-| Windows x64 | [ZIP](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.1/dmt-cli-0.1.0-alpha.1-windows-x64.zip) · [npm](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.1/ipto-ai-dmt-cli-win32-x64-0.1.0-alpha.1.tgz) |
-| macOS Apple Silicon | [tar.gz](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.1/dmt-cli-0.1.0-alpha.1-macos-arm64.tar.gz) · [npm](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.1/ipto-ai-dmt-cli-darwin-arm64-0.1.0-alpha.1.tgz) |
-| macOS Intel | [tar.gz](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.1/dmt-cli-0.1.0-alpha.1-macos-x64.tar.gz) · [npm](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.1/ipto-ai-dmt-cli-darwin-x64-0.1.0-alpha.1.tgz) |
-| Linux x64 (glibc) | [tar.gz](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.1/dmt-cli-0.1.0-alpha.1-linux-x64.tar.gz) · [Debian](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.1/dmt-cli-0.1.0-alpha.1-linux-x64.deb) · [npm](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.1/ipto-ai-dmt-cli-linux-x64-0.1.0-alpha.1.tgz) |
-| Linux ARM64 (glibc) | [tar.gz](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.1/dmt-cli-0.1.0-alpha.1-linux-arm64.tar.gz) · [Debian](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.1/dmt-cli-0.1.0-alpha.1-linux-arm64.deb) · [npm](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.1/ipto-ai-dmt-cli-linux-arm64-0.1.0-alpha.1.tgz) |
+| Windows x64 | [ZIP](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.2/dmt-cli-0.1.0-alpha.2-windows-x64.zip) · [npm](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.2/ipto-ai-dmt-cli-win32-x64-0.1.0-alpha.2.tgz) |
+| macOS Apple Silicon | [tar.gz](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.2/dmt-cli-0.1.0-alpha.2-macos-arm64.tar.gz) · [npm](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.2/ipto-ai-dmt-cli-darwin-arm64-0.1.0-alpha.2.tgz) |
+| macOS Intel | [tar.gz](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.2/dmt-cli-0.1.0-alpha.2-macos-x64.tar.gz) · [npm](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.2/ipto-ai-dmt-cli-darwin-x64-0.1.0-alpha.2.tgz) |
+| Linux x64 (glibc) | [tar.gz](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.2/dmt-cli-0.1.0-alpha.2-linux-x64.tar.gz) · [Debian](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.2/dmt-cli-0.1.0-alpha.2-linux-x64.deb) · [npm](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.2/ipto-ai-dmt-cli-linux-x64-0.1.0-alpha.2.tgz) |
+| Linux ARM64 (glibc) | [tar.gz](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.2/dmt-cli-0.1.0-alpha.2-linux-arm64.tar.gz) · [Debian](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.2/dmt-cli-0.1.0-alpha.2-linux-arm64.deb) · [npm](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.2/ipto-ai-dmt-cli-linux-arm64-0.1.0-alpha.2.tgz) |
 
-[Agent Skill archive](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.1/dmt-cli-skill-0.1.0-alpha.1.tar.gz) · [Rust crate](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.1/dmt-cli-0.1.0-alpha.1.crate) · [Checksums](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.1/SHA256SUMS)
+[Agent Skill archive](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.2/dmt-cli-skill-0.1.0-alpha.2.tar.gz) · [Rust crate](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.2/dmt-cli-0.1.0-alpha.2.crate) · [Checksums](https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.2/SHA256SUMS)
 
 With Node.js, install the matching `.tgz` from the release. For example, on Linux x64:
 
 ```sh
-npm install -g https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.1/ipto-ai-dmt-cli-linux-x64-0.1.0-alpha.1.tgz
+npm install -g https://github.com/ipto-ai/dmt-cli/releases/download/v0.1.0-alpha.2/ipto-ai-dmt-cli-linux-x64-0.1.0-alpha.2.tgz
 ```
 
 With current stable Rust, install from IPTO's public Cargo index:
 
 ```sh
-cargo install --locked --index sparse+https://raw.githubusercontent.com/ipto-ai/dmt-cli/main/registry/ --version '=0.1.0-alpha.1' dmt-cli
+cargo install --locked --index sparse+https://raw.githubusercontent.com/ipto-ai/dmt-cli/main/registry/ --version '=0.1.0-alpha.2' dmt-cli
 ```
 
 Or build the tagged source:
 
 ```sh
-cargo install --locked --git https://github.com/ipto-ai/dmt-cli --tag v0.1.0-alpha.1 dmt-cli
+cargo install --locked --git https://github.com/ipto-ai/dmt-cli --tag v0.1.0-alpha.2 dmt-cli
 dmt-cli --version
 ```
 
@@ -106,8 +106,8 @@ dmt-cli --help
 
 ## Local storage
 
-Available from `main` using the development install above. CLI alpha.1 and
-desktop alpha.2 predate shared storage. **Open the updated desktop first** to
+Shared storage requires CLI alpha.2 or later and a desktop version newer
+than alpha.2. **Open the updated desktop first** to
 migrate older webview records. Close it before editing the library from the CLI
 and reopen it to see changes. For a new desktop library, pass `storage --init`
 on the first write. The CLI does not migrate webview data.

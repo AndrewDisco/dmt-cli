@@ -1,6 +1,6 @@
 [package]
 name = "dmt-cli"
-version = "0.1.0-alpha.1"
+version = "0.1.0-alpha.2"
 edition = "2024"
 keywords = ["cli", "mcp", "agents", "csv", "ipto"]
 categories = ["command-line-utilities", "development-tools"]
